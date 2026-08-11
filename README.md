@@ -251,7 +251,7 @@ delphi-spec-kit/
 │   ├── commands/                    # ⚙️ GENERATED from .agents/commands — do not hand-edit
 │   │   └── review.md
 │   └── rules/                       # ⚙️ GENERATED from .agents/rules — do not hand-edit
-│       └── (same 16 files as .agents/rules/, copied verbatim)
+│       └── (same 19 files as .agents/rules/, copied verbatim)
 │
 ├── .github/
 │   └── copilot-instructions.md      # 🤖 Pre-prompt for GitHub Copilot (hand-authored, references AGENTS.md)
