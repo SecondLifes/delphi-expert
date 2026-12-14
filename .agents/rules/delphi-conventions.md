@@ -55,3 +55,84 @@ end.
 - ❌ Magic numbers — use constants
 - ❌ Hardcoded strings — use `resourcestring` or constants
 - ❌ Methods > 20 lines
+
+## Component Name Prefixes
+
+Moved here from `AGENTS.md` on 2026-11-21 to keep that file under Codex's 32 KiB
+instruction limit. Use a short prefix that names the component type.
+
+### Standard VCL components
+
+Use a 3-letter prefix indicating the type:
+
+| Component | Prefix | Example |
+|-----------|---------|---------|
+| TButton | `btn` | `btnSave` |
+| TEdit | `edt` | `edtName` |
+| TLabel | `lbl` | `lblName` |
+| TComboBox | `cmb` | `cmbStatus` |
+| TDBGrid | `dbg` | `dbgCustomers` |
+| TPanel | `pnl` | `pnlTop` |
+| TPageControl | `pgc` | `pgcMain` |
+| TTabSheet | `tab` | `tabSearch` |
+| TDataSource | `ds` | `dsCustomers` |
+| TFDQuery | `qry` | `qryCustomers` |
+| TFDConnection | `con` | `conMain` |
+| TMemo | `mmo` | `mmoObservation` |
+| TCheckBox | `chk` | `chkActive` |
+| TDateTimePicker | `dtp` | `dtpBirthDate` |
+| TImage | `img` | `imgPhoto` |
+| TListView | `lvw` | `lvwItems` |
+| TTreeView | `tvw` | `tvwCategories` |
+| TToolBar | `tlb` | `tlbMain` |
+| TActionList | `act` | `actMain` |
+| TPopupMenu | `pmn` | `pmnGrid` |
+| TTimer | `tmr` | `tmrRefresh` |
+| TStatusBar | `stb` | `stbMain` |
+
+### DevExpress components in Forms
+
+| Component | Prefix | Example |
+|-----------|---------|---------|
+| TcxGrid | `grd` | `grdCustomers` |
+| TcxGridDBTableView | `tvw` | `tvwCustomers` |
+| TcxDBTreeList | `trl` | `trlCategories` |
+| TdxLayoutControl | `lyt` | `lytMain` |
+| TdxLayoutGroup | `lgrp` | `lgrpPersonal` |
+| TdxLayoutItem | `litm` | `litmName` |
+| TcxDBTextEdit | `edt` | `edtName` |
+| TcxDBComboBox | `cmb` | `cmbStatus` |
+| TcxDBDateEdit | `dte` | `dteBirthDate` |
+| TcxDBCurrencyEdit | `cur` | `curPrice` |
+| TcxDBLookupComboBox | `lcb` | `lcbCity` |
+| TdxBarManager | `bar` | `barMain` |
+| TdxRibbon | `rbn` | `rbnMain` |
+| TdxSkinController | `skn` | `sknController` |
+
+### ACBr Project (Commercial Automation)
+
+| Component | Prefix | Example |
+|-----------|---------|---------|
+| TACBrNFe | `acbrNFe` | `acbrNFe1` ou `acbrNfeEmissor` |
+| TACBrCTe | `acbrCte` | `acbrCteMain` |
+| TACBrBoleto | `acbrBoleto` | `acbrBoletoCob` |
+| TACBrTEFD | `acbrTef` | `acbrTefVisa` |
+| TACBrPosPrinter | `acbrPosPrinter`| `acbrPosPrinterCaixa` |
+| TACBrSAT | `acbrSat` | `acbrSatFiscal` |
+| TACBrCEP | `acbrCep` | `acbrCepBusca` |
+
+**ACBr Note:** Avoid trapping the UI directly in component interactive events. Isolate tax logic.
+
+### Intraweb Components (Web)
+
+| Component | Prefix | Example |
+|-----------|---------|---------|
+| TIWAppForm | `iwForm`| `iwFormLogin` |
+| TIWButton | `iwBtn` | `iwBtnSave` |
+| TIWEdit | `iwEdt` | `iwEdtName` |
+| TIWLabel | `iwLbl` | `iwLblTitle` |
+| TIWComboBox | `iwCmb` | `iwCmbStatus` |
+| TIWGrid | `iwGrd` | `iwGrdItems` |
+| TIWRegion | `iwReg` | `iwRegContainer` |
+
+**Intraweb Note:** Avoid global unit variables to control user state. Always store transient data in `UserSession` to avoid leaks between sessions.

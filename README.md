@@ -2,16 +2,12 @@
 
 <div align="center">
 
-**An opinionated ecosystem of rules, *skills* and *steerings* to elevate Delphi development to state-of-the-art with Artificial Intelligence.**
+**An opinionated ecosystem of rules and *skills* to elevate Delphi development to state-of-the-art with Artificial Intelligence.**
 
 [![🇹🇷 Türkçe ](https://img.shields.io/badge/Turkish-Türkiye-red)](README.tr-TR.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Delphi](https://img.shields.io/badge/Delphi-Object%20Pascal-red?logo=delphi)](https://www.embarcadero.com/products/delphi)
-[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Ready-blue?logo=github)](https://github.com/features/copilot)
-[![Cursor](https://img.shields.io/badge/Cursor-Rules-purple)](https://cursor.sh)
 [![Claude](https://img.shields.io/badge/Claude-Code-brown?logo=anthropic)](https://claude.ai)
-[![Gemini](https://img.shields.io/badge/Gemini-Skills-orange?logo=google)](https://gemini.google.com)
-[![Kiro](https://img.shields.io/badge/Kiro-Steering-teal)](https://kiro.dev)
 
 *[🇹🇷 Türkçe](README.tr-TR.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Acknowledgments](ACKNOWLEDGMENTS.md)*
 
@@ -70,19 +66,17 @@ The **Delphi AI Spec-Kit** is not a code framework — it's a set of **behavior 
 
 ## 🤖 Supported AI Tools
 
+This kit supports exactly two tools: Claude Code and Codex. (Cursor, GitHub Copilot,
+Gemini/Antigravity and Kiro files were removed on 2026-11-20.)
+
 | Tool | Configuration File | How It Works |
 |---|---|---|
-| **GitHub Copilot** | `.github/copilot-instructions.md` | Pre-prompt injected into Workspace/Chat |
-| **Cursor** | `.cursor/rules/*.md` (generated) | Rules loaded by context |
 | **Claude Code** | `.claude/` (rules generated, skills shared) | Rules by context and skills in the terminal |
-| **Codex CLI** | `AGENTS.md` | Reads it directly, no dedicated folder needed |
-| **Google Gemini / Antigravity** | `.gemini/rules/project-rules.md` | Summary rules, condensed like `AGENTS.md` |
-| **Kiro AI** | `.kiro/steering/*.md` | Stack and architectural constraints |
-| **Any AI** | `AGENTS.md` | Universal rules (project root) |
-| **All of the above** | `.agents/skills/*/SKILL.md` | Shared skills — Agent Skills open standard, one copy for every tool |
+| **Codex** | `AGENTS.md`, `.agents/skills/` | Reads both directly, no generated copy needed |
+| **Both** | `.agents/skills/*/SKILL.md` | Shared skills — Agent Skills open standard, one copy for both tools |
 
 > Rules and commands have a single canonical source at `.agents/rules/` and
-> `.agents/commands/`; `.claude/rules`, `.cursor/rules` and `.claude/commands`
+> `.agents/commands/`; `.claude/rules` and `.claude/commands`
 > are generated from it by `tools/generate-ai-configs.ps1` — see
 > `.agents/rules/sync-workflow.md`.
 
@@ -183,7 +177,7 @@ Consistent and mandatory nomenclatures:
 ```
 delphi-spec-kit/
 │
-├── AGENTS.md                        # 🌐 Universal rules (Codex, Copilot, Kiro, Antigravity, Gemini)
+├── AGENTS.md                        # 🌐 Codex reads this directly; CLAUDE.md restates it
 ├── README.md / README.tr-TR.md      # This file, English/Turkish pair
 ├── LICENSE                          # MIT (see "Provenance" note in CONTRIBUTING.md)
 ├── CODE_OF_CONDUCT.md               # Contributor Covenant v1.4
@@ -192,7 +186,7 @@ delphi-spec-kit/
 │
 ├── .agents/                         # 📦 SINGLE SOURCE OF TRUTH — edit here, nowhere else
 │   ├── rules/                       # Context-specific rules (15 topic files + sync-workflow.md)
-│   │   ├── sync-workflow.md         # How this whole multi-tool setup is kept in sync — read first
+│   │   ├── sync-workflow.md         # How this two-tool setup is kept in sync — read first
 │   │   ├── delphi-conventions.md    # Naming conventions and code style
 │   │   ├── memory-exceptions.md     # Memory management and exception patterns
 │   │   ├── tdd-patterns.md          # TDD and DUnitX
@@ -242,7 +236,7 @@ delphi-spec-kit/
 │       └── powershell-master/   # PowerShell 7+ expertise — scripts, modules, CI/CD, cross-platform
 │
 ├── tools/
-│   └── generate-ai-configs.ps1      # Regenerates .claude/rules, .cursor/rules, .claude/commands
+│   └── generate-ai-configs.ps1      # Regenerates .claude/rules, .claude/commands
 │                                     # from .agents/ — run after any edit under .agents/rules|commands
 │
 ├── .claude/
@@ -254,21 +248,6 @@ delphi-spec-kit/
 │       └── (same 19 files as .agents/rules/, copied verbatim)
 │
 ├── .github/
-│   └── copilot-instructions.md      # 🤖 Pre-prompt for GitHub Copilot (hand-authored, references AGENTS.md)
-│
-├── .cursor/
-│   └── rules/                       # ⚙️ GENERATED from .agents/rules — do not hand-edit
-│
-├── .gemini/
-│   └── rules/
-│       └── project-rules.md         # Hand-authored summary, same role as AGENTS.md but Gemini-specific
-│
-├── .kiro/
-│   └── steering/
-│       ├── product.md               # Product vision
-│       ├── tech.md                  # Technology stack
-│       ├── structure.md             # Layer architecture
-│       └── frameworks.md            # Framework guides
 │
 ├── .specify/                        # AI-assisted spec templates
 │   ├── constitution.md              # Project constitution and constraints
@@ -325,24 +304,17 @@ YourProject/
 ├── tools/             ← copy the folder (generate-ai-configs.ps1)
 ├── .claude/           ← copy the folder (generated rules/commands already included)
 ├── .github/           ← copy the folder
-├── .cursor/           ← copy the folder (generated rules already included)
-├── .gemini/           ← copy the folder
-├── .kiro/             ← copy the folder
 └── .specify/          ← copy the folder (optional — spec templates)
 ```
 
 If you later add or edit a file under `.agents/rules/` or `.agents/commands/`,
 re-run `pwsh tools/generate-ai-configs.ps1` from the project root to refresh
-`.claude/rules`, `.cursor/rules` and `.claude/commands`.
+`.claude/rules` and `.claude/commands`.
 
 ### 3. AI automatically takes over the rules
 
-- **Claude Code** — Applies `.claude/CLAUDE.md`, reads `.claude/rules/*.md` (generated) and `.agents/skills/*/SKILL.md` directly
-- **Cursor** — Reads `.cursor/rules/*.md` (generated) automatically by context
-- **Codex CLI** — Reads `AGENTS.md` at the project root, plus `.agents/skills/*/SKILL.md`
-- **GitHub Copilot** — Reads `.github/copilot-instructions.md` in workspace, plus `.agents/skills/*/SKILL.md`
-- **Antigravity / Gemini** — Reads `.gemini/rules/project-rules.md`, plus `.agents/skills/*/SKILL.md`
-- **Kiro** — Reads `.kiro/steering/*.md` as fixed product context
+- **Claude Code** — Applies `.claude/CLAUDE.md`, reads `.claude/rules/*.md` (generated) and reaches `.agents/skills/*/SKILL.md` through the generated `.claude/skills/` links
+- **Codex** — Reads `AGENTS.md` from the Git root down to the working directory, plus `.agents/skills/*/SKILL.md` directly
 
 > **No additional configuration required.** Open the project, use your preferred AI and notice the difference.
 
@@ -440,7 +412,6 @@ missed `Free` compounds silently for years, while the cost of one extra
 This project enforces a multi-layer strategy to control what AI agents index and use as context. Before submitting a PR:
 
 - [ ] Build output folders of any new subproject are covered by `.gitignore`
-- [ ] `.cursorignore` includes any new heavy or binary paths
 - [ ] Essential instruction files (`AGENTS.md`, rules, skills, examples) are **NOT** excluded
 - [ ] `.vscode/settings.json` excludes are up to date for new artifact types
 - [ ] No secrets (`*.key`, `*.pfx`, `.env`) are committed or referenced
@@ -460,9 +431,9 @@ commercial tools, and references this kit was built on.
 
 Pull Requests are welcome! If your favorite Delphi framework or library needs a guide for AI, add:
 
-1. **Rule** → `.agents/rules/your-framework.md`, then run `pwsh tools/generate-ai-configs.ps1` to regenerate `.claude/rules/` and `.cursor/rules/` — do **not** hand-edit those two folders directly, your change will be overwritten on the next run.
+1. **Rule** → `.agents/rules/your-framework.md`, then run `pwsh tools/generate-ai-configs.ps1` to regenerate `.claude/rules/` — do **not** hand-edit that folder directly, your change will be overwritten on the next run.
 2. **Skill** → `.agents/skills/your-framework/SKILL.md` (one copy, the only place it is ever edited — no content to regenerate, but run `pwsh tools/generate-ai-configs.ps1` afterward so Claude Code also gets the matching `/your-framework` command wrapper).
-3. **Reference** → mention it in `AGENTS.md` (and `.gemini/rules/project-rules.md` if it's framework/database-specific, matching the existing entries).
+3. **Reference** → mention it in `AGENTS.md`.
 
 ### How to contribute
 
@@ -483,7 +454,7 @@ git push origin feat/add-remobjects-patterns
 
 ## 🗣️ AI Commands You Can Use
 
-Open **this kit itself** as the working folder in any supported AI CLI (Claude Code, Codex, Gemini/Antigravity, Cursor) — the commands below run locally, driven by the bundled `rad-prompt-studio` skill and this kit's own `AGENTS.md`:
+Open **this kit itself** as the working folder in either supported AI CLI (Claude Code or Codex) — the commands below run locally, driven by the bundled `rad-prompt-studio` skill and this kit's own `AGENTS.md`:
 
 | You say | What happens |
 |---|---|

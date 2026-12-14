@@ -2,15 +2,11 @@
 
 <div align="center">
 
-**Delphi geliştirmesini Yapay Zeka ile state-of-the-art seviyeye taşıyan; kurallar, *skill*'ler ve *steering*'lerden oluşan uçtan uca bir ekosistem.**
+**Delphi geliştirmesini Yapay Zeka ile state-of-the-art seviyeye taşıyan; kurallar ve *skill*'lerden oluşan uçtan uca bir ekosistem.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Delphi](https://img.shields.io/badge/Delphi-Object%20Pascal-red?logo=delphi)](https://www.embarcadero.com/products/delphi)
-[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Ready-blue?logo=github)](https://github.com/features/copilot)
-[![Cursor](https://img.shields.io/badge/Cursor-Rules-purple)](https://cursor.sh)
 [![Claude](https://img.shields.io/badge/Claude-Code-brown?logo=anthropic)](https://claude.ai)
-[![Gemini](https://img.shields.io/badge/Gemini-Skills-orange?logo=google)](https://gemini.google.com)
-[![Kiro](https://img.shields.io/badge/Kiro-Steering-teal)](https://kiro.dev)
 
 *[🇬🇧 English](README.md) · [Katkıda Bulunma](CONTRIBUTING.tr-TR.md) · [Davranış Kuralları](CODE_OF_CONDUCT.md) · [Güvenlik](SECURITY.tr-TR.md) · [Teşekkürler](ACKNOWLEDGMENTS.tr-TR.md)*
 
@@ -72,19 +68,17 @@ MySQL, PostgreSQL, Firebird ve SQLite'ı tek bir yerden yönetin; doğal dilde S
 
 ## 🤖 Desteklenen AI Araçları
 
+Bu kit yalnız iki aracı destekler: Claude Code ve Codex. (Cursor, GitHub Copilot,
+Gemini/Antigravity ve Kiro dosyaları 2026-11-20'de kaldırıldı.)
+
 | Araç | Yapılandırma Dosyası | Nasıl Çalışır |
 |---|---|---|
-| **GitHub Copilot** | `.github/copilot-instructions.md` | Workspace/Chat'e enjekte edilen pre-prompt |
-| **Cursor** | `.cursor/rules/*.md` (üretilmiş) | Bağlama göre yüklenen kurallar |
 | **Claude Code** | `.claude/` (kurallar üretilmiş, skill'ler paylaşımlı) | Bağlama göre kurallar ve terminaldeki skill'ler |
-| **Codex CLI** | `AGENTS.md` | Doğrudan okur, özel klasör gerekmez |
-| **Google Gemini / Antigravity** | `.gemini/rules/project-rules.md` | `AGENTS.md` gibi özet, yoğunlaştırılmış kurallar |
-| **Kiro AI** | `.kiro/steering/*.md` | Stack ve mimari kısıtlar |
-| **Herhangi bir AI** | `AGENTS.md` | Evrensel kurallar (proje kökü) |
-| **Yukarıdakilerin hepsi** | `.agents/skills/*/SKILL.md` | Paylaşımlı skill'ler — Agent Skills açık standardı, her araç için tek kopya |
+| **Codex** | `AGENTS.md`, `.agents/skills/` | İkisini de doğrudan okur, üretilmiş kopya gerekmez |
+| **İkisi de** | `.agents/skills/*/SKILL.md` | Paylaşımlı skill'ler — Agent Skills açık standardı, her araç için tek kopya |
 
 > Kurallar ve komutların tek kanonik kaynağı `.agents/rules/` ve
-> `.agents/commands/`'tır; `.claude/rules`, `.cursor/rules` ve
+> `.agents/commands/`'tır; `.claude/rules` ve
 > `.claude/commands` bundan `tools/generate-ai-configs.ps1` tarafından
 > üretilir — bkz. `.agents/rules/sync-workflow.md`.
 
@@ -185,28 +179,25 @@ Tutarlı ve zorunlu isimlendirmeler:
 ```
 delphi-spec-kit/
 │
-├── AGENTS.md                        # 🌐 Evrensel kurallar (Codex, Copilot, Kiro, Antigravity, Gemini)
+├── AGENTS.md                        # 🌐 Codex doğrudan okur; CLAUDE.md aynı kuralları tekrarlar
 │
 ├── .agents/                         # 📦 TEK GERÇEK KAYNAK — sadece burada düzenlenir
 │   ├── rules/                       # Konuya özel kurallar (15 konu dosyası + sync-workflow.md)
 │   ├── commands/
 │   │   └── review.md                # Slash-komut kaynağı: /review
-│   └── skills/                      # İsteğe bağlı skill'ler (klasör başına SKILL.md) — Claude Code,
-│                                     # Cursor, Codex CLI, Copilot ve Gemini/Antigravity tarafından
-│                                     # doğrudan okunur; 22 Delphi-özgü skill + 6 genel-amaçlı
+│   └── skills/                      # İsteğe bağlı skill'ler (klasör başına SKILL.md) — Codex doğrudan,
+│                                     # Claude Code üretilmiş .claude/skills/ linkleriyle
+│                                     # okur; 22 Delphi-özgü skill + 6 genel-amaçlı
 │                                     # skill (rad-repo-scaffold, rad-prompt-studio,
 │                                     # rad-skill-finder, python, rad-web-scraping,
 │                                     # powershell-master)
 │
 ├── tools/
-│   └── generate-ai-configs.ps1      # .claude/rules, .cursor/rules, .claude/commands'ı
+│   └── generate-ai-configs.ps1      # .claude/rules, .claude/commands'ı
 │                                     # .agents/'ten yeniden üretir
 │
 ├── .claude/                         # CLAUDE.md + üretilmiş rules/commands
-├── .github/                         # copilot-instructions.md (elle yazılır)
-├── .cursor/                         # üretilmiş rules
-├── .gemini/rules/project-rules.md   # Elle yazılan özet, Gemini'ye özel AGENTS.md muadili
-├── .kiro/steering/                  # product.md, tech.md, structure.md, frameworks.md
+# CI iş akışları
 ├── .specify/                        # AI destekli spec şablonları
 ├── src/                             # AI'nin ürettiği her şey için varsayılan çalışma dizini
 ├── docs/                            # proje-haritasi.md, ai-ignore-strategy.md, beş-mercek öz-denetimi
@@ -235,25 +226,18 @@ YourProject/
 ├── tools/             ← klasörü kopyalayın (generate-ai-configs.ps1)
 ├── .claude/           ← klasörü kopyalayın (üretilmiş kurallar/komutlar dahil)
 ├── .github/           ← klasörü kopyalayın
-├── .cursor/           ← klasörü kopyalayın (üretilmiş kurallar dahil)
-├── .gemini/           ← klasörü kopyalayın
-├── .kiro/              ← klasörü kopyalayın
 └── .specify/           ← klasörü kopyalayın (opsiyonel — spec şablonları)
 ```
 
 `.agents/rules/` veya `.agents/commands/` altında sonradan dosya eklerseniz
-ya da düzenlerseniz, `.claude/rules`, `.cursor/rules` ve
+ya da düzenlerseniz, `.claude/rules` ve
 `.claude/commands`'ı tazelemek için proje kökünden
 `pwsh tools/generate-ai-configs.ps1`'i yeniden çalıştırın.
 
 ### 3. AI kuralları otomatik olarak devralır
 
-- **Claude Code** — `.claude/CLAUDE.md`'yi uygular, `.claude/rules/*.md`'yi (üretilmiş) ve `.agents/skills/*/SKILL.md`'yi doğrudan okur
-- **Cursor** — `.cursor/rules/*.md`'yi (üretilmiş) bağlama göre otomatik okur
+- **Claude Code** — `.claude/CLAUDE.md`'yi uygular, `.claude/rules/*.md`'yi (üretilmiş) okur, `.agents/skills/*/SKILL.md`'ye üretilmiş `.claude/skills/` linkleri üzerinden ulaşır
 - **Codex CLI** — Proje kökündeki `AGENTS.md`'yi, artı `.agents/skills/*/SKILL.md`'yi okur
-- **GitHub Copilot** — Workspace'teki `.github/copilot-instructions.md`'yi, artı `.agents/skills/*/SKILL.md`'yi okur
-- **Antigravity / Gemini** — `.gemini/rules/project-rules.md`'yi, artı `.agents/skills/*/SKILL.md`'yi okur
-- **Kiro** — `.kiro/steering/*.md`'yi sabit ürün bağlamı olarak okur
 
 > **Ek yapılandırma gerekmez.** Projeyi açın, tercih ettiğiniz AI'yı kullanın ve farkı görün.
 
@@ -352,7 +336,6 @@ bedeli yalnızca yazım anında, bir kez ödenir ve bir daha asla ödenmez.
 Bu proje, AI ajanlarının neyi indeksleyip bağlam olarak kullanacağını kontrol eden çok katmanlı bir strateji uygular. PR göndermeden önce:
 
 - [ ] Yeni bir alt projenin build çıktı klasörleri `.gitignore` tarafından kapsanıyor
-- [ ] `.cursorignore`, yeni ağır veya binary yolları içeriyor
 - [ ] Temel talimat dosyaları (`AGENTS.md`, kurallar, skill'ler, örnekler) **hariç tutulmuyor**
 - [ ] `.vscode/settings.json`, yeni artifact tipleri için güncel
 - [ ] Hiçbir secret (`*.key`, `*.pfx`, `.env`) commit edilmiyor veya referans verilmiyor
@@ -372,9 +355,9 @@ referanslar için [ACKNOWLEDGMENTS.tr-TR.md](ACKNOWLEDGMENTS.tr-TR.md)'ye bakın
 
 Pull Request'ler memnuniyetle karşılanır! Favori Delphi framework'ünüz veya kütüphaneniz AI için bir kılavuza ihtiyaç duyuyorsa, ekleyin:
 
-1. **Kural** → `.agents/rules/framework-adiniz.md`, ardından `.claude/rules/` ve `.cursor/rules/`'u yeniden üretmek için `pwsh tools/generate-ai-configs.ps1` çalıştırın — bu iki klasörü doğrudan elle düzenlemeyin, değişikliğiniz bir sonraki çalıştırmada üzerine yazılır.
+1. **Kural** → `.agents/rules/framework-adiniz.md`, ardından `.claude/rules/`'u yeniden üretmek için `pwsh tools/generate-ai-configs.ps1` çalıştırın — bu iki klasörü doğrudan elle düzenlemeyin, değişikliğiniz bir sonraki çalıştırmada üzerine yazılır.
 2. **Skill** → `.agents/skills/framework-adiniz/SKILL.md` (tek kopya, her destekli araç tarafından doğrudan okunur — çoğaltılacak içerik yok, ama Claude Code'un eşleşen `/framework-adiniz` komut sarmalayıcısını da alması için sonrasında `pwsh tools/generate-ai-configs.ps1` çalıştırın).
-3. **Referans** → `AGENTS.md`'de (framework/veritabanına özgüyse `.gemini/rules/project-rules.md`'de de, mevcut girdilerle tutarlı şekilde) bahsedin.
+3. **Referans** → `AGENTS.md`'de bahsedin.
 
 Katkıda bulunma sürecinin tamamı için [CONTRIBUTING.md](CONTRIBUTING.md) / [CONTRIBUTING.tr-TR.md](CONTRIBUTING.tr-TR.md)'ye bakın.
 
@@ -397,7 +380,7 @@ git push origin feat/add-remobjects-patterns
 
 ## 🗣️ Kullanabileceğiniz AI Komutları
 
-**Bu kit'in kendisini** çalışma klasörü olarak herhangi bir desteklenen AI CLI ile açın (Claude Code, Codex, Gemini/Antigravity, Cursor) — aşağıdaki komutlar, pakete gömülü `rad-prompt-studio` skill'i ve kit'in kendi `AGENTS.md`'si üzerinden yerel çalışır:
+**Bu kit'in kendisini** çalışma klasörü olarak desteklenen iki AI CLI'dan biriyle açın (Claude Code ya da Codex) — aşağıdaki komutlar, pakete gömülü `rad-prompt-studio` skill'i ve kit'in kendi `AGENTS.md`'si üzerinden yerel çalışır:
 
 | Siz derseniz | Ne olur |
 |---|---|

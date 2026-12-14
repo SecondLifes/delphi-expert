@@ -6,7 +6,7 @@
 
 ## Bu kit nedir, ne değildir
 
-**Nedir:** Delphi (Object Pascal) ile kod yazan AI asistanlarına (Claude Code, Cursor, Codex CLI, GitHub Copilot, Gemini/Antigravity, Kiro) verilen bir **davranış/kural şablonu**dur — SOLID, Clean Code, bellek yönetimi, framework-özel (Horse/DMVC/Dext/ACBr/Intraweb/DevExpress), veritabanı-özel (Firebird/PostgreSQL/MySQL) ve threading kuralları içerir.
+**Nedir:** Delphi (Object Pascal) ile kod yazan iki AI aracına (Claude Code ve Codex) verilen bir **davranış/kural şablonu**dur — SOLID, Clean Code, bellek yönetimi, framework-özel (Horse/DMVC/Dext/ACBr/Intraweb/DevExpress), veritabanı-özel (Firebird/PostgreSQL/MySQL) ve threading kuralları içerir. Cursor, Copilot, Gemini/Antigravity ve Kiro desteği 2026-11-20'de kaldırıldı.
 
 **Ne değildir:**
 - Çalıştırılabilir bir Delphi kütüphanesi/framework'ü değildir — herhangi bir gerçek projeye bağımlılığı yoktur, tamamen bağımsız ve genel amaçlı bir şablondur.
@@ -14,7 +14,7 @@
 
 ## Mimari — tek cümlede
 
-Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.agents/` altında yaşar**; `.claude/`, `.cursor/` klasörlerindeki kural dosyaları oradan **otomatik üretilir** (elle düzenlenmez). Nedeni ve mekanizması: [.agents/rules/sync-workflow.md](../.agents/rules/sync-workflow.md).
+Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.agents/` altında yaşar**; `.claude/rules` ve `.claude/commands` oradan **otomatik üretilir**, `.claude/skills` ise `.agents/skills`'e junction/symlink'tir (elle düzenlenmez). Nedeni ve mekanizması: [.agents/rules/sync-workflow.md](../.agents/rules/sync-workflow.md).
 
 ---
 
@@ -22,8 +22,7 @@ Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.ag
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `AGENTS.md` | Codex CLI, Cursor, GitHub Copilot, Gemini/Antigravity ve Kiro'nun **doğrudan okuduğu** evrensel kural özeti — Identity, Skill Check, Working Directory, Proactive Quality Suggestions bölümleri dahil. Detay için `.agents/rules/*.md`'ye yönlendirir. **Elle yazılır, script'ten üretilmez.** |
-| `GEMINI.md` | Gemini CLI'ın giriş noktası. Gemini CLI bağlamını `GEMINI.md` hiyerarşisinden kurar — `.gemini/rules/project-rules.md`'yi kendiliğinden **okumaz**. Bu dosya içerik çoğaltmaz, `@./.gemini/rules/project-rules.md` ile onu import eder; böylece o dosya düzenlendiği tek yer olarak kalır. |
+| `AGENTS.md` | Codex'in **doğrudan okuduğu** (Git kökünden çalışma klasörüne kadar) kural özeti — Identity, Skill Check, Working Directory, Proactive Quality Suggestions bölümleri dahil. Detay için `.agents/rules/*.md`'ye yönlendirir. **Elle yazılır, script'ten üretilmez.** |
 | `README.md` / `README.tr-TR.md` | İnsan okuyucu için proje tanıtımı, kurulum (Quick Start), kit yapısının genel görünümü — paralel İngilizce/Türkçe çift, aynı "Delphi AI Spec-Kit" başlığı. |
 | `settings.json` | Bu kitin kendi çalışma-zamanı ayarları — commit'lenir. Şu an sadece `versioning.current_version` (semver) tutuyor; şema `.agents/rules/kit-settings.md`'de. |
 | `LICENSE` | MIT lisansı, telif hakkı sahibi `Delphi Clean Code` — **elle değiştirilmez.** Bu kit [delphicleancode/delphi-spec-kit](https://github.com/delphicleancode/delphi-spec-kit)'in bir fork'udur; orijinal lisans ve telif hakkı korunur (bkz. `CONTRIBUTING.md`'nin "Provenance" bölümü). Diğer workspace kitlerinden (`batch-script-expert`, `prompt-analyzer-expert`) farklı olarak Apache-2.0'a çevrilmedi — bu kasıtlı bir istisna. |
@@ -32,7 +31,6 @@ Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.ag
 | `SECURITY.md` / `SECURITY.tr-TR.md` | Güvenlik açığı bildirme süreci. |
 | `ACKNOWLEDGMENTS.md` / `ACKNOWLEDGMENTS.tr-TR.md` | Bu kitin kurallarının/skill'lerinin öğrettiği veya bağımlı olduğu gerçek açık kaynak (Horse, DMVC, Dext Framework, ACBr, DUnitX, Firebird, PostgreSQL, MariaDB) ve ticari (TMS Aurelius, TMS FlexCel, DevExpress VCL, IntraWeb) projeler için "credits" sayfası — README'nin rozet satırından, indeksinden ve footer'ından link verilir. |
 | `.gitignore` | Delphi derleme çıktıları, IDE geçici dosyaları vb. için git-ignore kuralları. |
-| `.cursorignore` | Cursor'un indekslemeyeceği yollar (derleme çıktıları vb.) — `.agents/`, `tools/` gibi önemli yollar burada asla dışlanmaz. |
 
 ## `.agents/` — Tek Kaynak (Single Source of Truth)
 
@@ -135,11 +133,7 @@ Bu klasörlerin çoğu **üretilmiş** (generated) içerik barındırır — kay
 | `.claude/rules/*.md` (19 dosya) | ⚙️ **Üretilmiş** | `.agents/rules/`'ın birebir kopyası — Claude Code'un native olarak buradan okuduğu format. |
 | `.claude/skills/<skill-adı>` | ⚙️ **Üretilmiş link** | `.agents/skills/<skill-adı>`'a işaret eden junction (Windows) / symlink. Claude Code skill'leri **sadece** `.claude/skills/` altında keşfeder; `.agents/skills/` onun keşif konumlarından biri değil. İçerik değil, link — `.gitignore`'da, commit'lenmez, klonlandıktan sonra generator yeniden üretir. |
 | `.claude/commands/review.md` | ⚙️ **Üretilmiş** | `.agents/commands/review.md`'nin kopyası — `/review` komutu. |
-| `.claude/commands/<skill-adı>.md` (34 dosya) | ⚙️ **Üretilmiş** | Her `.agents/skills/*` klasörü için otomatik üretilen ince komut sarmalayıcısı (ör. `/rad-prompt-studio`) — skill'i doğal-dil eşleşmesine güvenmeden, deterministik şekilde ilk adımından başlatır. Sadece Claude Code'da var (Cursor'da henüz komut klasörü yok). |
-| `.cursor/rules/*.md` (19 dosya) | ⚙️ **Üretilmiş** | `.agents/rules/`'ın Cursor formatındaki kopyası. |
-| `.gemini/rules/project-rules.md` | Elle yazılır | Gemini/Antigravity için `AGENTS.md`'ye benzer, Gemini'ye özel kısa özet — Identity/Skill Check/Working Directory/Proactive Quality Suggestions dahil. İsim, workspace'teki diğer kitlerle tutarlılık için 2026-07-19'da `delphi-rules.md`'den değiştirildi. |
-| `.github/copilot-instructions.md` | Elle yazılır | GitHub Copilot'un workspace'e enjekte ettiği ön-prompt; `AGENTS.md`'ye referans verir, tekrar etmez. |
-| `.kiro/steering/*.md` (4 dosya: `product.md`, `tech.md`, `structure.md`, `frameworks.md`) | Elle yazılır | Kiro AI'nin "steering" (yönlendirme) dokümanları — kural değil, daha çok "proje bağlamı" niteliğinde, bu yüzden `.agents/` senkron şemasının dışında tutuluyor. |
+| `.claude/commands/<skill-adı>.md` (34 dosya) | ⚙️ **Üretilmiş** | Her `.agents/skills/*` klasörü için otomatik üretilen ince komut sarmalayıcısı (ör. `/rad-prompt-studio`) — skill'i doğal-dil eşleşmesine güvenmeden, deterministik şekilde ilk adımından başlatır. Sadece Claude Code'da var; Codex skill'leri `.agents/skills/`'ten doğrudan okur. |
 | `.specify/*.md` (4 şablon) | Elle yazılır | Spec-driven geliştirme şablonları (`constitution.md`, `spec-template.md`, `plan-template.md`, `tasks-template.md`) — büyük bir özellik eklerken kod yazmadan önce doldurulması önerilen, opsiyonel şablonlar. |
 | `.vscode/settings.json` | Elle yazılır | VS Code'un `files.exclude`/`search.exclude` ayarları (derleme çıktılarını gizler). |
 
@@ -148,16 +142,16 @@ Bu klasörlerin çoğu **üretilmiş** (generated) içerik barındırır — kay
 | Dosya | Ne işe yarar |
 |---|---|
 | `register.bat` | Bu kiti makine-geneli `.rad` registry'sine kaydeder — kendi kayıt mantığını taşımaz, sadece hub kökündeki symlink üzerinden workspace'in kendi `rad.ps1`'ini `-Action Register` ile çağırır. Hub kurulu değilse sadece "Hub kurulu değil." der, durur. `-Name` ile farklı ad, `-Unregister` ile kayıt silme. Kit taşınınca/yeniden klonlanınca tekrar çalıştırılmalı. |
-| `verify-kit.ps1` | Mekanik tutarlılık kapısı; CI'ın çalıştırdığı script'in aynısı, yerelde de `pwsh tools/verify-kit.ps1` ile çalışır. Kontroller: generator drift, `.cursor/rules` altındaki her dosya `.mdc` mi, `.claude/skills/` her skill için giriş taşıyor mu, her `SKILL.md`'nin frontmatter'ı geçerli mi, kalan `[FILL IN` var mı, README'nin gömdüğü görseller diskte var mı, `LICENSE` duruyor mu. |
+| `verify-kit.ps1` | Mekanik tutarlılık kapısı; CI'ın çalıştırdığı script'in aynısı, yerelde de `pwsh tools/verify-kit.ps1` ile çalışır. Kontroller: generator drift, `.claude/skills/` her skill için giriş taşıyor mu, her `SKILL.md`'nin frontmatter'ı geçerli mi, kalan `[FILL IN` var mı, README'nin gömdüğü görseller diskte var mı, `LICENSE` duruyor mu. |
 | `.github/workflows/verify.yml` | CI: her push ve PR'da kit doğrulama script'ini çalıştırır (ubuntu-latest, ön-yüklü PowerShell 7). Kontrollerin kendisi script'te, burada değil — tek uygulama, iki çağıran. |
-| `generate-ai-configs.ps1` | `.agents/rules` ve `.agents/commands`'ı okuyup `.claude/rules`, `.cursor/rules`, `.claude/commands`'a kopyalayan PowerShell script. Ayrıca `.agents/skills/*` altındaki her klasör için `.claude/commands/<skill-adı>.md` adında ince bir komut sarmalayıcısı üretir (skill'i `/<skill-adı>` ile doğrudan, adım sırasını bozmadan çağırabilmek için) — isim bir hand-authored komutla çakışırsa o skill için üretim atlanır ve uyarı basılır. `.agents/rules`, `.agents/commands` altında bir dosya eklenip/silinip/değiştirildiğinde VEYA `.agents/skills` altına bir skill eklenip/kaldırıldığında çalıştırılması **zorunludur** (bkz. `sync-workflow.md`). |
+| `generate-ai-configs.ps1` | `.agents/rules` ve `.agents/commands`'ı okuyup `.claude/rules` ve `.claude/commands`'a kopyalayan PowerShell script. Ayrıca `.agents/skills/*` altındaki her klasör için `.claude/commands/<skill-adı>.md` adında ince bir komut sarmalayıcısı üretir (skill'i `/<skill-adı>` ile doğrudan, adım sırasını bozmadan çağırabilmek için) — isim bir hand-authored komutla çakışırsa o skill için üretim atlanır ve uyarı basılır. `.agents/rules`, `.agents/commands` altında bir dosya eklenip/silinip/değiştirildiğinde VEYA `.agents/skills` altına bir skill eklenip/kaldırıldığında çalıştırılması **zorunludur** (bkz. `sync-workflow.md`). |
 
 ## `docs/`
 
 | Dosya | Ne işe yarar |
 |---|---|
 | `proje-haritasi.md` | Bu dosya. |
-| `ai-ignore-strategy.md` | Hangi dosyaların AI bağlamından hariç tutulacağı/tutulmayacağı stratejisi (`.gitignore`, `.cursorignore`, `.vscode/settings.json` ile ilişkisi). |
+| `ai-ignore-strategy.md` | Hangi dosyaların AI bağlamından hariç tutulacağı/tutulmayacağı stratejisi (`.gitignore` ve `.vscode/settings.json` ile ilişkisi; iki aracın da depo düzeyinde ignore dosyası yok). |
 | `delphi-expert-analysis.md` | Beş-mercek öz-denetimi (Prompt Engineer & Analyst, Repo Auditor, DevOps/Config Engineer, Systems Forensics Analyst, Context Engineer) — bu kitin 2026-07-19 göçünden sonraki durumunu değerlendirir. |
 | `Prompts/image-prompts.md` / `.tr-TR.md` | README banner'ları için 3 AI görsel üretim prompt'u — kendi başına yeterli, kite özgü sanat yönetimi: **"Kahin'in Alevi"** (antik Delphi tapınağı; ay ışığında mermer + indigo alacakaranlık + kırmızı-turuncu kutsal alev; robot/maskot/bilgisayar yok). Eski paylaşılan `Prompts/system/` temel-prompt şeması emekliye ayrıldı — kitler arası birbirine benzeyen maskot-robot banner'ları üretiyordu. README'lerdeki (EN+TR) görsel etiketleri artık açık; yeni PNG'ler üretilip `docs/images/`e inince eskilerinin yerini alır. |
 

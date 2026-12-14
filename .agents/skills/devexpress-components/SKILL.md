@@ -7,7 +7,7 @@ description: "Standards for using DevExpress VCL components (TcxGrid, TdxLayoutC
 
 Use this skill when developing rich interfaces with **DevExpress** VCL components for Delphi.
 
-> **Naming note:** do not call these components "Dext" or "DEXT" — that name is reserved for the unrelated **Dext Framework** (`dext-framework` skill, a .NET-style backend/DI/ORM framework). See `.kiro/steering/frameworks.md` for the disambiguation.
+> **Naming note:** do not call these components "Dext" or "DEXT" — that name is reserved for the unrelated **Dext Framework** (`dext-framework` skill, a .NET-style backend/DI/ORM framework). See `AGENTS.md`'s "REST Frameworks (Horse, DMVC, Dext)" section for the Dext Framework itself.
 
 ## When to Use
 

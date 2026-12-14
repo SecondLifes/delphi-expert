@@ -26,6 +26,49 @@ that break something else in the kit.
 
 ## [Unreleased]
 
+<!-- 2026-11-21, AGENTS.md under Codex's 32 KiB limit -->
+
+### Changed
+
+- **`AGENTS.md` cut from 33 615 to 26 055 bytes.** Codex reads `AGENTS.md` (plus the user's global
+  `~/.codex/AGENTS.md`) only up to `project_doc_max_bytes`, 32 KiB by default, so the end of the file was never
+  loaded. No rule was dropped: the Firebird, PostgreSQL and MySQL sections became one table of non-negotiables
+  pointing at `.agents/rules/{firebird,postgresql,mysql}-patterns.md` (the two points those rules lacked, PostgreSQL
+  full-text search and Horse's kebab-case plural routes, stay in the table); the REST framework sections became one
+  table pointing at the `dext`/`horse`/`dmvc` rules; the VCL, DevExpress and IntraWeb component prefix tables moved
+  to `.agents/rules/delphi-conventions.md` ("Component Name Prefixes"). The DevExpress heading no longer says
+  "DEXT", which the `devexpress-components` skill reserves for the Dext Framework.
+
+<!-- 2026-11-20, Claude Code and Codex only -->
+
+### Removed
+
+Owner decision (2026-11-20): only Claude Code and Codex are supported; every other AI tool's files are gone.
+
+- `.cursor/rules/*.mdc` (19 files: `acbr-patterns`, `analysis-output`, `delphi-conventions`, `design-patterns`,
+  `dext-patterns`, `dmvc-patterns`, `firebird-patterns`, `horse-patterns`, `intraweb-patterns`, `kit-settings`,
+  `local-machine-registry`, `memory-exceptions`, `mysql-patterns`, `postgresql-patterns`, `refactoring`,
+  `solid-patterns`, `sync-workflow`, `tdd-patterns`, `threading-patterns`) — generated Cursor rule copies.
+- `.cursorignore` — Cursor indexing exclusions; protected nothing for Codex or Claude Code.
+- `GEMINI.md`, `.gemini/rules/project-rules.md` — Gemini/Antigravity entry point and summary.
+- `.github/copilot-instructions.md` — Copilot pre-prompt.
+- `.kiro/steering/frameworks.md`, `product.md`, `structure.md`, `tech.md` — Kiro steering docs.
+
+### Changed
+
+- `tools/generate-ai-configs.ps1` no longer writes `.cursor/rules`; its only targets are `.claude/rules`,
+  `.claude/commands` and the `.claude/skills` links. `tools/verify-kit.ps1` lost its Cursor rule-extension check.
+- `sync-workflow.md`, `analysis-output.md`, `AGENTS.md` (header and "AI Context Policy" table), `.claude/CLAUDE.md`,
+  both READMEs, both `CONTRIBUTING` files, `docs/ai-ignore-strategy.md`, `docs/proje-haritasi.md`, the
+  `rad-prompt-studio` analysis prompt and the `rad-repo-scaffold` skill (`SKILL.md` description,
+  `references/structure-catalog.md`) now describe exactly two tools. Where Codex reads was checked against the
+  official docs (learn.chatgpt.com, openai/codex rust-v0.165.0): `AGENTS.md` from the Git root down to the working
+  directory, skills from `.agents/skills/`; there is no repo-level ignore file (`deny_read` lives only in user/admin
+  config). `structure-catalog.md` also no longer claims Claude Code reads `.agents/skills/` natively.
+- `devexpress-components` skill pointed at the deleted `.kiro/steering/frameworks.md` for the Dext disambiguation;
+  it now points at `AGENTS.md`'s "REST Frameworks (Horse, DMVC, Dext)" section. `intraweb-framework` no longer
+  mentions Copilot.
+
 ### Added
 
 - `.agents/skills/rad-code-fix/` — bundled copy of the workspace's own

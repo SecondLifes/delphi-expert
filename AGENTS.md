@@ -1,11 +1,13 @@
 ﻿# Delphi AI Spec-Kit — AGENTS.md
 
-> This file is automatically recognized by **Codex CLI**, **Antigravity**, **GitHub Copilot**, **Cursor** and **Kiro**.
-> It defines the universal rules for Delphi development with AI. For the detailed,
+> This kit supports two AI coding tools. **Codex** reads this file directly (from the
+> Git root down to the working directory); **Claude Code** reads `.claude/CLAUDE.md`,
+> which restates the same rules in its own format — it does not override this file.
+> It defines the rules for Delphi development with AI. For the detailed,
 > per-topic version of these rules, see `.agents/rules/*.md`; for skills, see
-> `.agents/skills/*/SKILL.md` — read from that shared location by every tool above
-> plus Claude Code (the Agent Skills open standard; exact discovery/invocation
-> details vary per tool — see `.agents/rules/sync-workflow.md`).
+> `.agents/skills/*/SKILL.md` — Codex reads that folder directly, Claude Code
+> reaches it through generated links under `.claude/skills/` (see
+> `.agents/rules/sync-workflow.md`).
 >
 > If `.agents/skills/rad-prompt-studio/` is referenced or pointed at in any
 > way — by name, by folder, or by a request it naturally matches (designing,
@@ -166,250 +168,42 @@ Examples:
 
 ### Components in Forms
 
-Use a 3-letter prefix indicating the type:
-
-| Component | Prefix | Example |
-|-----------|---------|---------|
-| TButton | `btn` | `btnSave` |
-| TEdit | `edt` | `edtName` |
-| TLabel | `lbl` | `lblName` |
-| TComboBox | `cmb` | `cmbStatus` |
-| TDBGrid | `dbg` | `dbgCustomers` |
-| TPanel | `pnl` | `pnlTop` |
-| TPageControl | `pgc` | `pgcMain` |
-| TTabSheet | `tab` | `tabSearch` |
-| TDataSource | `ds` | `dsCustomers` |
-| TFDQuery | `qry` | `qryCustomers` |
-| TFDConnection | `con` | `conMain` |
-| TMemo | `mmo` | `mmoObservation` |
-| TCheckBox | `chk` | `chkActive` |
-| TDateTimePicker | `dtp` | `dtpBirthDate` |
-| TImage | `img` | `imgPhoto` |
-| TListView | `lvw` | `lvwItems` |
-| TTreeView | `tvw` | `tvwCategories` |
-| TToolBar | `tlb` | `tlbMain` |
-| TActionList | `act` | `actMain` |
-| TPopupMenu | `pmn` | `pmnGrid` |
-| TTimer | `tmr` | `tmrRefresh` |
-| TStatusBar | `stb` | `stbMain` |
-
-### DevExpress (DEXT) components in Forms
-
-| Component | Prefix | Example |
-|-----------|---------|---------|
-| TcxGrid | `grd` | `grdCustomers` |
-| TcxGridDBTableView | `tvw` | `tvwCustomers` |
-| TcxDBTreeList | `trl` | `trlCategories` |
-| TdxLayoutControl | `lyt` | `lytMain` |
-| TdxLayoutGroup | `lgrp` | `lgrpPersonal` |
-| TdxLayoutItem | `litm` | `litmName` |
-| TcxDBTextEdit | `edt` | `edtName` |
-| TcxDBComboBox | `cmb` | `cmbStatus` |
-| TcxDBDateEdit | `dte` | `dteBirthDate` |
-| TcxDBCurrencyEdit | `cur` | `curPrice` |
-| TcxDBLookupComboBox | `lcb` | `lcbCity` |
-| TdxBarManager | `bar` | `barMain` |
-| TdxRibbon | `rbn` | `rbnMain` |
-| TdxSkinController | `skn` | `sknController` |
-
-### ACBr Project (Commercial Automation)
-
-| Component | Prefix | Example |
-|-----------|---------|---------|
-| TACBrNFe | `acbrNFe` | `acbrNFe1` ou `acbrNfeEmissor` |
-| TACBrCTe | `acbrCte` | `acbrCteMain` |
-| TACBrBoleto | `acbrBoleto` | `acbrBoletoCob` |
-| TACBrTEFD | `acbrTef` | `acbrTefVisa` |
-| TACBrPosPrinter | `acbrPosPrinter`| `acbrPosPrinterCaixa` |
-| TACBrSAT | `acbrSat` | `acbrSatFiscal` |
-| TACBrCEP | `acbrCep` | `acbrCepBusca` |
-
-**ACBr Note:** Avoid trapping the UI directly in component interactive events. Isolate tax logic.
-
-### Intraweb Components (Web)
-
-| Component | Prefix | Example |
-|-----------|---------|---------|
-| TIWAppForm | `iwForm`| `iwFormLogin` |
-| TIWButton | `iwBtn` | `iwBtnSave` |
-| TIWEdit | `iwEdt` | `iwEdtName` |
-| TIWLabel | `iwLbl` | `iwLblTitle` |
-| TIWComboBox | `iwCmb` | `iwCmbStatus` |
-| TIWGrid | `iwGrd` | `iwGrdItems` |
-| TIWRegion | `iwReg` | `iwRegContainer` |
-
-**Intraweb Note:** Avoid global unit variables to control user state. Always store transient data in `UserSession` to avoid leaks between sessions.
+Every component on a form or data module takes a short type prefix: `btnSave`,
+`edtName`, `qryCustomers`; DevExpress `grdCustomers`, `lytMain`; IntraWeb
+`iwLblTitle`. The full VCL, DevExpress and IntraWeb prefix tables are in
+`.agents/rules/delphi-conventions.md`, section "Component Name Prefixes".
+**IntraWeb:** keep per-user state in `UserSession`, never in unit globals.
 
 ## REST Frameworks (Horse, DMVC, Dext)
 
-### Dext Framework
+Each framework's full conventions live in its rule and skill; read them before
+writing code for it. The points below are the ones most often gotten wrong.
 
-Dext (<https://github.com/cesarliws/dext>) is an enterprise framework inspired by the .NET ecosystem. Conventions:
-
-- **Minimal APIs:** Use `App.Builder.MapGet` with Auto-Binding for DTOs
-- **Dependency Injection:** Mandatory. Inject into endpoints: `function(Dto: MyDto; Rep: ICustomerRepository): IResult`
-- **Entity ORM:** LINQ type queries (`DbContext.Where(U.Age > 18)`). Do not use queries in pure SQL chained.
-- **Async:** Use `TAsyncTask.Run` from `Dext.Core.Tasks`.
-- **Results:** Return typed frameworks or Records directly, serialized as JSON.
-
-### Horse Framework
-
-Horse is a minimalist REST framework for Delphi (Express style). Conventions:
-
-- **Controller:** Class with `class procedure RegisterRoutes`
-- **Handler:** `class procedure Nome(AReq: THorseRequest; ARes: THorseResponse; ANext: TProc)`
-- **Middleware:** `procedure Nome(AReq: THorseRequest; ARes: THorseResponse; ANext: TProc)`
-- **Routes:** Kebab-case, plural — `/api/customers`, `/api/order-items`
-- **JSON:** Use `Jhonson` middleware for automatic serialization
-- **CORS:** Use `Horse.CORS` middleware
-- **Structure:** Controllers separated from Services, Services separated from Repositories
-- **Packages:** `boss install horse horse-jhonson horse-cors horse-jwt`
-
-### DelphiMVCFramework (DMVC)
-
-DMVC is a classic MVC framework with Active Record, JWT and Swagger:
-
-- **Controller:** Inherits from `TMVCController` with `[MVCPath]` attribute
-- **Routes:** Attributes — `[MVCPath]`, `[MVCHTTPMethod]`, `[MVCProduces]`, `[MVCConsumes]`
-- **Active Record:** Inherits from `TMVCActiveRecord` with `[MVCTable]`, `[MVCTableField]`
-- **Serialization:** Automatic via `Render()` (JSON by default)
-- **WebModule:** `TMVCEngine` created in WebModule with controllers and middleware
-- **JWT:** `TMVCJWTAuthenticationMiddleware` built-in
-- **RQL:** Resource Query Language for filters via query string
+| Framework | Non-negotiables | Rule / skill |
+|---|---|---|
+| **Dext** | Minimal APIs (`App.Builder.MapGet`, auto-bound DTOs); DI is mandatory; ORM via LINQ-style queries, not chained raw SQL; async via `TAsyncTask.Run` | `.agents/rules/dext-patterns.md`, `dext-framework` |
+| **Horse** | Controller class with `class procedure RegisterRoutes`; routes kebab-case and plural (`/api/order-items`); `Jhonson` + `Horse.CORS` middleware; controllers, services and repositories kept apart | `.agents/rules/horse-patterns.md`, `horse-framework` |
+| **DMVC** | `TMVCController` + `[MVCPath]`/`[MVCHTTPMethod]` attributes; `TMVCActiveRecord` for Active Record; `Render()` for serialization; built-in JWT middleware; RQL for query-string filters | `.agents/rules/dmvc-patterns.md`, `dmvcframework*` |
 
 ### DevExpress Components
 
-Advanced visual components for VCL:
+`TcxGrid` + `TcxGridDBTableView` (data-aware grid), `TdxLayoutControl` (responsive
+forms), `TdxSkinController` (global themes), `cxGridExportLink` (Excel/PDF export),
+`DataController.Filter` (programmatic filters). Detail: `devexpress-components` skill.
 
-- **Grid:** `TcxGrid` with `TcxGridDBTableView` (data-aware)
-- **Layout:** `TdxLayoutControl` for responsive forms
-- **Skins:** `TdxSkinController` for global themes
-- **Export:** `cxGridExportLink` to Excel/PDF
-- **Filters:** `DataController.Filter` for programmatic filters
+## Databases (Firebird, PostgreSQL, MySQL / MariaDB)
 
-## Firebird Database
+All three are reached through **FireDAC** (drivers `FB`, `PG`, `MySQL`). Common to
+all: parameterized queries only (never concatenated SQL), explicit transactions
+(`StartTransaction`/`Commit`/`Rollback`) for compound writes, no `SELECT *` on large
+tables, no N+1 queries, indexes on `WHERE`/`JOIN` columns. Connection setup, full
+rules and anti-patterns are in each engine's rule and skill; read them first.
 
-Firebird is the most used corporate database with Delphi. Access via **FireDAC** (driver `FB`).
-
-### Mandatory Connection Configuration
-
-```pascal
-FConnection.DriverName := 'FB';
-FConnection.Params.Values['CharacterSet'] := 'UTF8';    //ALWAYS UTF8
-FConnection.Params.Values['SQLDialect'] := '3';          //NEVER Dialect 1
-FConnection.Params.Values['Protocol'] := 'TCPIP';        //Or 'Local' for embedded
-FConnection.Params.Values['PageSize'] := '16384';         // 16KB recomendado
-FConnection.TxOptions.Isolation := xiReadCommitted;       //Standard isolation
-```
-
-### Essential Rules Firebird
-
-- **Dialect 3 ALWAYS** — Dialect 1 is InterBase legacy and causes ambiguity with `DATE`
-- **CharacterSet UTF8** — required for correct accent support
-- **Parameterized queries** — never concatenate strings in SQL
-- **RETURNING with Open** — `INSERT ... RETURNING id` requires `LQuery.Open`, not `ExecSQL`
-- **Generators** for auto-increment with `BEFORE INSERT` triggers
-- **Domains** to centralize types and validations in the schema
-- **Stored Procedures:** Selectable (with `SUSPEND`) uses `SELECT FROM SP`; Executable uses `EXECUTE PROCEDURE`
-- **Explicit transactions** for compound operations (StartTransaction/Commit/Rollback)
-- **Treat deadlocks** via `EFDDBEngineException.Kind = ekRecordLocked`
-
-### Firebird Anti-Patterns
-
-- ❌ `SQLDialect := '1'` — ALWAYS use `'3'`
-- ❌ `ExecSQL` with `RETURNING` — use `Open`
-- ❌ Concatenate SQL — use parameters
-- ❌ Ignore `CharacterSet` — set `UTF8`
-- ❌ `PAGE_SIZE 4096` — use `16384` for production
-- ❌ Bypass deadlocks — handle `ekRecordLocked`
-- ❌ `CREATE TABLE IF NOT EXISTS` — does not exist in Firebird (check via `RDB$RELATIONS`)
-
-> **Skills:** `.agents/skills/firebird-database/SKILL.md`
-> **Rules:** `.agents/rules/firebird-patterns.md`
-
-## PostgreSQL Database
-
-PostgreSQL is the most advanced open-source database, ideal for modern projects. Access via **FireDAC** (driver `PG`).
-
-### Connection Configuration
-
-```pascal
-FConnection.DriverName := 'PG';
-FConnection.Params.Values['Server'] := 'localhost';
-FConnection.Params.Values['Port'] := '5432';
-FConnection.Params.Database := 'meubanco';
-FConnection.Params.UserName := 'postgres';
-FConnection.Params.Password := 'senha';
-FConnection.Params.Values['CharacterSet'] := 'UTF8';
-FConnection.TxOptions.Isolation := xiReadCommitted;
-```
-
-### Essential Rules PostgreSQL
-
-- **IDENTITY instead of SERIAL** — use `GENERATED ALWAYS AS IDENTITY` for new projects (PG 10+)
-- **RETURNING with Open** — `INSERT ... RETURNING id` requires `LQuery.Open`, not `ExecSQL`
-- **native UPSERT** — `INSERT ... ON CONFLICT (col) DO UPDATE SET ...`
-- **JSONB** — for semi-structured data, indexable with GIN
-- **ENUM types** — `CREATE TYPE status AS ENUM ('active', 'inactive')` mapped to Pascal enum
-- **PL/pgSQL** — Functions (`RETURNS TABLE` = Selectable), Procedures (`CALL`, PG 11+)
-- **Explicit transactions** — `StartTransaction/Commit/Rollback`, supports `SAVEPOINT`
-- **Full-Text Search** — `tsvector` + `tsquery` with GIN index
-- **Metadata via `information_schema`** — do not use `RDB$` (this is Firebird)
-
-### PostgreSQL Anti-Patterns
-
-- ❌ Concatenate SQL — use parameterized parameters
-- ❌ `ExecSQL` with `RETURNING` — use `Open`
-- ❌ `SERIAL` in new projects — use `IDENTITY`
-- ❌ `SELECT *` in large tables — select required columns
-- ❌ N+1 queries — use JOIN or subquery
-- ❌ Save JSON as TEXT — use `JSONB`
-- ❌ Ignore indexes on WHERE/JOIN columns
-
-> **Skills:** `.agents/skills/postgresql-database/SKILL.md`
-> **Rules:** `.agents/rules/postgresql-patterns.md`
-
-## MySQL / MariaDB Database
-
-MySQL is the most popular open-source database in the world. MariaDB is a compatible fork. Access via **FireDAC** (driver `MySQL`).
-
-### Connection Configuration
-
-```pascal
-FConnection.DriverName := 'MySQL';
-FConnection.Params.Values['Server'] := 'localhost';
-FConnection.Params.Values['Port'] := '3306';
-FConnection.Params.Database := 'meubanco';
-FConnection.Params.UserName := 'root';
-FConnection.Params.Password := 'senha';
-FConnection.Params.Values['CharacterSet'] := 'utf8mb4';  //NEVER 'utf8' (only 3 bytes!)
-FConnection.TxOptions.Isolation := xiReadCommitted;
-```
-
-### Essential Rules MySQL
-
-- **`utf8mb4` ALWAYS** — `utf8` in MySQL only has 3 bytes (does not support emoji). Use `utf8mb4`
-- **AUTO_INCREMENT + LAST_INSERT_ID()** — MySQL does NOT support `RETURNING`. Get ID via `LAST_INSERT_ID()`
-- **native UPSERT** — `INSERT ... ON DUPLICATE KEY UPDATE`
-- **Native JSON** — `JSON` type with `->>`/`JSON_EXTRACT` operators (MySQL 5.7+)
-- **InnoDB ALWAYS** — never MyISAM in new projects (needs FK and transactions)
-- **Stored Procedures** — `CALL sp_nome(...)` for procedures, `SELECT fn_nome(...)` for functions
-- **Explicit transactions** — `StartTransaction/Commit/Rollback`, supports `SAVEPOINT`
-- **COLLATE** — `utf8mb4_unicode_ci` for correct case-insensitive comparison
-- **Metadata via `information_schema`** — use `DATABASE()` for current schema
-
-### MySQL Anti-Patterns
-
-- ❌ `utf8` as charset — use `utf8mb4`
-- ❌ Try `RETURNING` — does not exist, use `LAST_INSERT_ID()`
-- ❌ `MyISAM` in new tables — use `InnoDB`
-- ❌ Concatenate SQL — use parameters
-- ❌ `SELECT *` without `LIMIT` — page results
-- ❌ N+1 queries — use JOIN or subquery
-- ❌ Ignore indexes on WHERE/JOIN columns
-
-> **Skills:** `.agents/skills/mysql-database/SKILL.md`
-> **Rules:** `.agents/rules/mysql-patterns.md`
+| Engine | Non-negotiables | Rule / skill |
+|---|---|---|
+| **Firebird** | `SQLDialect = 3` (never 1); `CharacterSet = UTF8`; `PageSize = 16384`; `INSERT ... RETURNING` needs `Open`, not `ExecSQL`; generators + `BEFORE INSERT` triggers; handle deadlocks via `ekRecordLocked`; no `CREATE TABLE IF NOT EXISTS` (check `RDB$RELATIONS`) | `.agents/rules/firebird-patterns.md`, `firebird-database` |
+| **PostgreSQL** | `GENERATED ALWAYS AS IDENTITY`, not `SERIAL`; `RETURNING` needs `Open`; upsert with `ON CONFLICT ... DO UPDATE`; `JSONB`, not JSON in `TEXT`; full-text search with `tsvector`/`tsquery` + GIN index; metadata from `information_schema` | `.agents/rules/postgresql-patterns.md`, `postgresql-database` |
+| **MySQL / MariaDB** | `CharacterSet = utf8mb4` (never `utf8`, 3 bytes); no `RETURNING` — use `LAST_INSERT_ID()`; upsert with `ON DUPLICATE KEY UPDATE`; InnoDB, never MyISAM; collation `utf8mb4_unicode_ci`; page results with `LIMIT` | `.agents/rules/mysql-patterns.md`, `mysql-database` |
 
 ## Threads and Multi-Threading
 
@@ -820,30 +614,28 @@ Always load, regardless of tool:
 - `docs/**/*.md` — documentation
 
 Skills are shared: `.agents/skills/**/SKILL.md` is the single editable copy —
-no tool ever gets its own duplicate of a SKILL.md. Claude Code does need its
-own *entry point*, because it discovers skills only under `.claude/skills/`;
-`tools/generate-ai-configs.ps1` creates one junction/symlink there per skill,
-pointing back at `.agents/skills/`. Those links are generated, gitignored, and
-never hand-made. (Corrected: this section previously claimed every tool reads
-`.agents/skills/` natively as a fallback location — it does not, and the
-result was that no skill in this kit ever triggered on its own.)
+no tool ever gets its own duplicate of a SKILL.md. Codex reads
+`.agents/skills/` directly (in every directory from the working directory up
+to the repo root). Claude Code needs its own *entry point*, because it
+discovers skills only under `.claude/skills/`; `tools/generate-ai-configs.ps1`
+creates one junction/symlink there per skill, pointing back at
+`.agents/skills/`. Those links are generated, gitignored, and never hand-made.
+(Corrected: this section previously claimed every tool reads `.agents/skills/`
+natively as a fallback location — Claude Code does not, and the result was that
+no skill in this kit ever triggered on its own there.)
 
 For rules, load **only the format that matches the tool you are running as**:
 
 | If you are... | Load |
 |---|---|
 | Claude Code | `.claude/CLAUDE.md` + `.claude/rules/**/*.md` (generated from `.agents/rules/`) |
-| Cursor | `.cursor/rules/**/*.md` (generated from `.agents/rules/`) |
-| Codex CLI | `AGENTS.md` (no per-topic rules folder support — this file is the full ceiling) |
-| GitHub Copilot | `.github/copilot-instructions.md` |
-| Gemini / Antigravity | `.gemini/rules/project-rules.md` |
-| Kiro | `.kiro/steering/**/*.md` |
+| Codex | `AGENTS.md` (no per-topic rules folder support — this file is the full ceiling) |
 
-`.claude/rules/**/*.md` and `.cursor/rules/**/*.md` are **generated copies** of
+`.claude/rules/**/*.md` are **generated copies** of
 `.agents/rules/**/*.md` (single source of truth) — see
 `.agents/rules/sync-workflow.md` for how they're kept in sync. Do not hand-edit
-the generated copies, and do not load more than one tool's rule set in the
-same session — they're mirrors of the same content, not additive.
+the generated copies. (Cursor, GitHub Copilot, Gemini/Antigravity and Kiro
+support was removed on 2026-11-20.)
 
 ### Files AI Must Never Use as Context
 
@@ -853,5 +645,6 @@ same session — they're mirrors of the same content, not additive.
 - Secrets: `*.key`, `*.pfx`, `*.p12`, `.env`, `.env.*`
 - Noise: `*.log`, `*.dmp`, `*.bak`, `*.tmp`
 
-See `.cursorignore`, `.gitignore` and `.vscode/settings.json` for the enforced patterns.
+See `.gitignore` and `.vscode/settings.json` for the enforced patterns. Neither
+supported tool has a repo-level ignore file — see `docs/ai-ignore-strategy.md`.
 

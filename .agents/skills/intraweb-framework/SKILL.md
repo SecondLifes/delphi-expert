@@ -5,7 +5,7 @@ description: Guides and standards for using the Intraweb stateful web framework 
 
 # Intraweb Framework - Spec-Kit
 
-Intraweb is a VCL-for-the-Web framework that allows you to create stateful business web applications in a semantic way similar to creating Desktop applications. When dealing with Intraweb in Copilot or your project, consider the following best practices to ensure maintainability and scalability.
+Intraweb is a VCL-for-the-Web framework that allows you to create stateful business web applications in a semantic way similar to creating Desktop applications. When dealing with Intraweb in your project, consider the following best practices to ensure maintainability and scalability.
 
 ## 1. Sessions (UserSession) and Global Variables
 **Golden Rule:** Do not use classic unit `var` global variables or Singleton instances for user data, since Intraweb applications run in a Multithread environment with concurrent sessions (each user has their own).
