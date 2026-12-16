@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "DelphiMVCFramework patterns — controllers, Active Record, serialization, middleware"
-globs: ["**/*.pas"]
-alwaysApply: false
+globs: "**/*.pas"
 ---
 
 # DelphiMVCFramework — Rules

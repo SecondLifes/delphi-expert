@@ -68,14 +68,15 @@ MySQL, PostgreSQL, Firebird ve SQLite'ı tek bir yerden yönetin; doğal dilde S
 
 ## 🤖 Desteklenen AI Araçları
 
-Bu kit yalnız iki aracı destekler: Claude Code ve Codex. (Cursor, GitHub Copilot,
-Gemini/Antigravity ve Kiro dosyaları 2026-11-20'de kaldırıldı.)
+Bu kit yalnız üç aracı destekler: Claude Code, Codex ve Antigravity CLI. (Cursor,
+GitHub Copilot ve Kiro dosyaları 2026-11-20'de kaldırıldı.)
 
 | Araç | Yapılandırma Dosyası | Nasıl Çalışır |
 |---|---|---|
 | **Claude Code** | `.claude/` (kurallar üretilmiş, skill'ler paylaşımlı) | Bağlama göre kurallar ve terminaldeki skill'ler |
 | **Codex** | `AGENTS.md`, `.agents/skills/` | İkisini de doğrudan okur, üretilmiş kopya gerekmez |
-| **İkisi de** | `.agents/skills/*/SKILL.md` | Paylaşımlı skill'ler — Agent Skills açık standardı, her araç için tek kopya |
+| **Antigravity CLI** | `AGENTS.md`, `.agents/` | İkisini de doğrudan okur, üretilen kopya gerekmez |
+| **Üçü de** | `.agents/skills/*/SKILL.md` | Paylaşımlı skill'ler — Agent Skills açık standardı, her araç için tek kopya |
 
 > Kurallar ve komutların tek kanonik kaynağı `.agents/rules/` ve
 > `.agents/commands/`'tır; `.claude/rules` ve
@@ -380,7 +381,7 @@ git push origin feat/add-remobjects-patterns
 
 ## 🗣️ Kullanabileceğiniz AI Komutları
 
-**Bu kit'in kendisini** çalışma klasörü olarak desteklenen iki AI CLI'dan biriyle açın (Claude Code ya da Codex) — aşağıdaki komutlar, pakete gömülü `rad-prompt-studio` skill'i ve kit'in kendi `AGENTS.md`'si üzerinden yerel çalışır:
+**Bu kit'in kendisini** çalışma klasörü olarak desteklenen üç AI CLI'dan biriyle açın (Claude Code, Codex ya da Antigravity CLI) — aşağıdaki komutlar, pakete gömülü `rad-prompt-studio` skill'i ve kit'in kendi `AGENTS.md`'si üzerinden yerel çalışır:
 
 | Siz derseniz | Ne olur |
 |---|---|

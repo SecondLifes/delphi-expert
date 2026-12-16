@@ -6,7 +6,7 @@
 
 ## Bu kit nedir, ne değildir
 
-**Nedir:** Delphi (Object Pascal) ile kod yazan iki AI aracına (Claude Code ve Codex) verilen bir **davranış/kural şablonu**dur — SOLID, Clean Code, bellek yönetimi, framework-özel (Horse/DMVC/Dext/ACBr/Intraweb/DevExpress), veritabanı-özel (Firebird/PostgreSQL/MySQL) ve threading kuralları içerir. Cursor, Copilot, Gemini/Antigravity ve Kiro desteği 2026-11-20'de kaldırıldı.
+**Nedir:** Delphi (Object Pascal) ile kod yazan üç AI aracına (Claude Code, Codex ve Antigravity CLI) verilen bir **davranış/kural şablonu**dur — SOLID, Clean Code, bellek yönetimi, framework-özel (Horse/DMVC/Dext/ACBr/Intraweb/DevExpress), veritabanı-özel (Firebird/PostgreSQL/MySQL) ve threading kuralları içerir. Cursor, Copilot ve Kiro desteği 2026-11-20'de kaldırıldı.
 
 **Ne değildir:**
 - Çalıştırılabilir bir Delphi kütüphanesi/framework'ü değildir — herhangi bir gerçek projeye bağımlılığı yoktur, tamamen bağımsız ve genel amaçlı bir şablondur.
@@ -151,7 +151,7 @@ Bu klasörlerin çoğu **üretilmiş** (generated) içerik barındırır — kay
 | Dosya | Ne işe yarar |
 |---|---|
 | `proje-haritasi.md` | Bu dosya. |
-| `ai-ignore-strategy.md` | Hangi dosyaların AI bağlamından hariç tutulacağı/tutulmayacağı stratejisi (`.gitignore` ve `.vscode/settings.json` ile ilişkisi; iki aracın da depo düzeyinde ignore dosyası yok). |
+| `ai-ignore-strategy.md` | Hangi dosyaların AI bağlamından hariç tutulacağı/tutulmayacağı stratejisi (`.gitignore` ve `.vscode/settings.json` ile ilişkisi; Codex ve Claude Code'un depo düzeyinde ignore dosyası yok; Antigravity CLI kontrol edilmedi). |
 | `delphi-expert-analysis.md` | Beş-mercek öz-denetimi (Prompt Engineer & Analyst, Repo Auditor, DevOps/Config Engineer, Systems Forensics Analyst, Context Engineer) — bu kitin 2026-07-19 göçünden sonraki durumunu değerlendirir. |
 | `Prompts/image-prompts.md` / `.tr-TR.md` | README banner'ları için 3 AI görsel üretim prompt'u — kendi başına yeterli, kite özgü sanat yönetimi: **"Kahin'in Alevi"** (antik Delphi tapınağı; ay ışığında mermer + indigo alacakaranlık + kırmızı-turuncu kutsal alev; robot/maskot/bilgisayar yok). Eski paylaşılan `Prompts/system/` temel-prompt şeması emekliye ayrıldı — kitler arası birbirine benzeyen maskot-robot banner'ları üretiyordu. README'lerdeki (EN+TR) görsel etiketleri artık açık; yeni PNG'ler üretilip `docs/images/`e inince eskilerinin yerini alır. |
 

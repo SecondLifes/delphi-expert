@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "Horse REST API patterns — routes, middleware, controllers, JSON responses"
-globs: ["**/*.pas"]
-alwaysApply: false
+globs: "**/*.pas"
 ---
 
 # Horse Framework — Rules

@@ -1,7 +1,7 @@
 ﻿---
+trigger: glob
 description: "ACBr Project - Good practices, prefixes, dependency injection and isolation of fiscal components"
-globs: ["**/*.pas", "**/*.dfm"]
-alwaysApply: false
+globs: "**/*.pas, **/*.dfm"
 ---
 
 # ACBr Project — Rules

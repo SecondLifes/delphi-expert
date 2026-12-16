@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "Dext Framework - Minimal API, Dependency Injection, Model Binding and Entity ORM Patterns"
-globs: ["**/*.pas"]
-alwaysApply: false
+globs: "**/*.pas"
 ---
 
 # Dext Framework — Rules

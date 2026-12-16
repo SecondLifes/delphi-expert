@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "Firebird Database Standards — FireDAC connection, PSQL, generators, transactions, queries"
-globs: ["**/*.pas", "**/*.sql"]
-alwaysApply: false
+globs: "**/*.pas, **/*.sql"
 ---
 
 # Firebird Database — Rules

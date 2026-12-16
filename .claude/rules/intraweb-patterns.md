@@ -1,6 +1,7 @@
 ---
+trigger: glob
 description: Code rules and standards for developing applications with the Intraweb framework.
-globs: *.pas, *.dfm, *.iw
+globs: "*.pas, *.dfm, *.iw"
 ---
 
 # Intraweb Patterns — Rules

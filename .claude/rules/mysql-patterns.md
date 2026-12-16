@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "MySQL/MariaDB Database defaults — FireDAC connection, AUTO_INCREMENT, LAST_INSERT_ID(), UPSERT, JSON, stored procedures, transactions"
-globs: ["**/*.pas", "**/*.sql"]
-alwaysApply: false
+globs: "**/*.pas, **/*.sql"
 ---
 
 # MySQL / MariaDB Database — Rules
