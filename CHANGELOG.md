@@ -89,6 +89,8 @@ Owner decision (2026-11-20): only Claude Code and Codex are supported; every oth
 
 ### Fixed
 
+- `tools/verify-kit.ps1`: the placeholder check no longer reads `CHANGELOG.md` and `docs/*-analysis.md`.
+- Unfilled repo links in `CONTRIBUTING` and `SECURITY`, and a map reference to the removed `Prompts/system/`.
 - **Claude Code could not discover any of this kit's skills.** It looks only
   under `.claude/skills/`; `.agents/skills/` is not one of its discovery
   locations, so every skill here was unreachable by trigger matching and only
